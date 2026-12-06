@@ -580,7 +580,7 @@ for brevity.)
 The first argument must be a list of symbols which name variables. This macro
 will expand into a series of conditionals
 
-[View source](types.lisp#L651)
+[View source](types.lisp#L662)
 
 ### `(boolean-if branch then &optional else)`
 
@@ -591,7 +591,7 @@ lexically enclosing WITH-BOOLEAN form.
 It is an error to use this macro outside the lexical environment established by
 WITH-BOOLEAN.
 
-[View source](types.lisp#L714)
+[View source](types.lisp#L724)
 
 ### `(boolean-when branch &body body)`
 
@@ -602,7 +602,7 @@ WITH-BOOLEAN form.
 It is an error to use this macro outside the lexical environment established by
 WITH-BOOLEAN.
 
-[View source](types.lisp#L731)
+[View source](types.lisp#L741)
 
 ### `(boolean-unless branch &body body)`
 
@@ -613,20 +613,20 @@ WITH-BOOLEAN form.
 It is an error to use this macro outside the lexical environment established by
 WITH-BOOLEAN.
 
-[View source](types.lisp#L752)
+[View source](types.lisp#L762)
 
 ### `(with-two-arg-test (test) &body body)`
 
 Specialize BODY on the most common two-arg test functions.
 
-[View source](types.lisp#L777)
+[View source](types.lisp#L787)
 
 ### `(with-member-test (test-fn &key key test test-not) &body body)`
 
 Emit BODY multiple times with specialized, inline versions of
 `member` bound to TEST-FN.
 
-[View source](types.lisp#L800)
+[View source](types.lisp#L810)
 
 ### `(with-item-key-function (key &optional (key-form key)) &body body)`
 
@@ -636,7 +636,7 @@ copy of BODY with KEY bound to a local macro that calls KEY-FORM.
 If current optimization declarations favor space over speed, or
 compilation speed over runtime speed, then BODY is only emitted once.
 
-[View source](types.lisp#L850)
+[View source](types.lisp#L860)
 
 ### `(true x)`
 
@@ -645,7 +645,7 @@ That is, if X is null, return `nil`; otherwise return `t`.
 
 Based on an idea by Eric Naggum.
 
-[View source](types.lisp#L876)
+[View source](types.lisp#L886)
 
 ## Control Flow
 

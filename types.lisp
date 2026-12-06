@@ -647,6 +647,17 @@ runtime in the following manner:
 (define-symbol-macro %in-branching% nil)
 
 (define-symbol-macro %all-branches% ())
+(define-symbol-macro %true-branches% ())
+
+(defmacro symbol-macrolet/unlocked (bindings &body body)
+  "Like `symbol-macrolet', but temporarily unlock the bound symbols."
+  (let ((bound-syms (mapcar #'car bindings)))
+    `(locally
+         (declare #+sbcl (sb-ext:disable-package-locks ,@bound-syms))
+       (symbol-macrolet ,bindings
+         (locally
+             (declare #+sbcl (sb-ext:enable-package-locks ,@bound-syms))
+           ,@body)))))
 
 (defmacro with-boolean ((&rest branches) &body body
                         &environment env)
@@ -661,7 +672,8 @@ The first argument must be a list of symbols which name variables. This macro
 will expand into a series of conditionals"
   (cond (*boolean-bypass*
          `(progn ,@body))
-        (t (let ((all-branches (macroexpand-1 '%all-branches% env)))
+        (t (let ((all-branches (macroexpand-1 '%all-branches% env))
+                 (true-branches (macroexpand-1 '%true-branches% env)))
              `(macrolet ((:if (cond then else)
                               (list 'boolean-if cond then else))
                          (:when (cond &body then)
@@ -669,16 +681,14 @@ will expand into a series of conditionals"
                          (:unless (cond &body then)
                            (list* 'boolean-unless cond then)))
                 (locally
-                    (declare #+sbcl (sb-ext:disable-package-locks
-                                     %in-branching% %all-branches%)
-                             #+sbcl (sb-ext:muffle-conditions
-                                     sb-ext:code-deletion-note))
-                  (symbol-macrolet ((%in-branching% t)
-                                    (%all-branches% (,@branches ,@all-branches))
-                                    (%true-branches% ()))
-                    (locally (declare #+sbcl (sb-ext:enable-package-locks
-                                              %in-branching% %all-branches%))
-                      (%with-boolean ,branches ,@body)))))))))
+                    (declare
+                     #+sbcl (sb-ext:muffle-conditions
+                             sb-ext:code-deletion-note))
+                  (symbol-macrolet/unlocked
+                      ((%in-branching% t)
+                       (%all-branches% (,@branches ,@all-branches))
+                       (%true-branches% ,true-branches))
+                    (%with-boolean ,branches ,@body))))))))
 
 (defmacro %with-boolean ((&rest branches) &body body
                          &environment env)
@@ -687,7 +697,7 @@ will expand into a series of conditionals"
            (check-type branch symbol)
            (let ((true-branches (macroexpand-1 '%true-branches% env)))
              `(if ,branch
-                  (symbol-macrolet
+                  (symbol-macrolet/unlocked
                       ((%true-branches% (,branch . ,true-branches)))
                     (%with-boolean (,@other-branches)
                       ,@body))

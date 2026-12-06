@@ -153,6 +153,18 @@
         (is (null value))
         (is (typep error 'program-error))))))
 
+(test test-nested-with-boolean
+  (flet ((blarg-flat (a b)
+           (with-boolean (a b)
+             (values (boolean-if a "A") (boolean-if b "B"))))
+         (blarg-nested (a b)
+           (with-boolean (a)
+             (with-boolean (b)
+               (values (boolean-if a "A") (boolean-if b "B"))))))
+    (let ((correct '("A" nil)))
+      (is (equal correct (multiple-value-list (blarg-flat t nil))))
+      (is (equal correct (multiple-value-list (blarg-nested t nil)))))))
+
 (test soft-list-of
   (is-true (typep () '(soft-list-of (not null))))
   (is-true (typep '(t) '(soft-list-of (not null))))

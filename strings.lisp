@@ -4,13 +4,13 @@
   '(integer #.(- array-dimension-limit) #.array-dimension-limit))
 
 (defconst no-break-space
-  #-(or abcl lispworks) #\No-break_space
-  #+(or abcl lispworks) (code-char 160))
+  #-(or abcl lispworks miser) #\No-break_space
+  #+(or abcl lispworks miser) (code-char 160))
 
 (defconst whitespace
   (remove-duplicates
    (coerce (list #\Space #\Tab #\Linefeed #\Return #\Newline #\Page
-                 #\Vt                   ;Vertical tab.
+                 #.(code-char #x000B)   ;Vertical tab.
                  no-break-space)
            'string))
   "Whitespace characters.")

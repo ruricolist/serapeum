@@ -317,7 +317,7 @@ with HASH-TABLE-ARGS."
                (apply #'copy-hash-table/empty hash-table hash-table-args)
                hash-table)))
 
-(-> maphash-into (hash-table function &rest sequence)
+(-> maphash-into (hash-table function sequence &rest sequence)
     hash-table)
 (defun maphash-into (hash-table fn seq &rest more-seqs)
   "Map FN over SEQ and MORE-SEQs, updating HASH-TABLE with the results.

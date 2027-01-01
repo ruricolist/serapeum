@@ -30,16 +30,22 @@
   ("serapeum/portability"
    "serapeum/macro-tools"))
 
+(defsystem "serapeum/unlocked"
+  :description "Package for symbols exempt from package locks."
+  :author "Paul M. Rodriguez <pmr@ruricolist.com>"
+  :license "MIT"
+  :components ((:file "unlocked")))
+
 (defsystem "serapeum/iter"
   :description "Iteration constructs and utilities."
   :author "Paul M. Rodriguez <pmr@ruricolist.com>"
   :license "MIT"
   :serial t
-  :components ((:file "unlocked")
-               (:file "iter"))
+  :components ((:file "iter"))
   :depends-on
   ("alexandria"
-   "parse-declarations-1.0"))
+   "parse-declarations-1.0"
+   "serapeum/unlocked"))
 
 (defsystem "serapeum/binding"
   :description "Binding macros."
@@ -86,8 +92,7 @@
   :license "MIT"
   :serial t
   :components
-  ((:file "unlocked")
-   (:file "defining-types"))
+  ((:file "defining-types"))
   :depends-on
   ("alexandria"
    "bordeaux-threads"
@@ -95,6 +100,7 @@
    "serapeum/definitions"
    "serapeum/macro-tools"
    "serapeum/types"
+   "serapeum/unlocked"
    "trivia"))
 
 (defsystem "serapeum/conditions"
@@ -157,6 +163,7 @@
                "serapeum/portability"
                "serapeum/macro-tools"
                "serapeum/types"
+               "serapeum/unlocked"
                "serapeum/iter"
                "serapeum/control-flow"
                "serapeum/binding"
